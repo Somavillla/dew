@@ -7,6 +7,10 @@ p::first-letter {
     text-transform: uppercase;
 }
 
+a {
+    transition: opacity 0.8s ease;
+}
+
 a:hover {
     text-decoration: none;
     opacity: 0.5;
@@ -36,6 +40,11 @@ img {
     display: block;
     margin: auto;
     max-width: 150px;
+    transition: transform 0.3s ease;
+}
+
+img:hover {
+    transform: scale(1.2);
 }
 
 body {
@@ -106,4 +115,57 @@ button {
     margin-top: 0;
     padding: 6px 15px;
     cursor: pointer;
+}
+
+@media print {
+    .header,
+    .footer {
+        display: none;
+    }
+}
+
+.footer {
+    padding: 20px;
+    background-color: #607D8B;
+}
+
+.products-list,
+.products-list li {
+    display: grid;
+}
+
+.products-list {
+    padding: 20px;
+    gap: 10px 20px; 
+    grid-auto-flow: row; 
+    grid-template-columns: 1fr 1fr 1fr; 
+    justify-items: center; 
+    align-items: stretch; 
+    align-content: center; 
+    overflow: hidden; 
+    list-style: none;
+}
+
+.product {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: center;
+}
+
+@media (max-width: 1024px) {
+    .products-list {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .products-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+h2,
+.products-list figcaption {
+    z-index: 2;
+    position: relative;
 }
